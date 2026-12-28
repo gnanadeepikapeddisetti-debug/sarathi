@@ -83,6 +83,8 @@ const translations = {
     women: "Women",
     welfare: "Welfare",
     employment: "Employment",
+    certificates: "Certificates",
+    guestNote: "Demo mode: saved locally in this browser.",
     open: "Open",
     closingSoon: "Closing soon",
     upcoming: "Upcoming",
@@ -199,6 +201,8 @@ const translations = {
     women: "మహిళలు",
     welfare: "సంక్షేమం",
     employment: "ఉపాధి",
+    certificates: "ధృవీకరణ పత్రాలు",
+    guestNote: "డెమో మోడ్: ఈ బ్రౌజర్‌లో స్థానికంగా సేవ్ చేయబడింది.",
     open: "అందుబాటులో ఉంది",
     closingSoon: "గడువు సమీపిస్తోంది",
     upcoming: "త్వరలో",
@@ -281,6 +285,8 @@ const authTranslations = {
     loginLink: "Sign in",
     showPassword: "Show password",
     hidePassword: "Hide password",
+    showShort: "Show",
+    hideShort: "Hide",
     strengthLabel: "Password strength",
     strengthWeak: "Weak",
     strengthFair: "Fair",
@@ -348,6 +354,8 @@ const authTranslations = {
     loginLink: "లాగిన్",
     showPassword: "పాస్‌వర్డ్ చూపు",
     hidePassword: "పాస్‌వర్డ్ దాచు",
+    showShort: "చూపు",
+    hideShort: "దాచు",
     strengthLabel: "పాస్‌వర్డ్ బలం",
     strengthWeak: "బలహీనం",
     strengthFair: "సాధారణం",
@@ -450,6 +458,39 @@ const listings = [
     tag: { en: "Social welfare", te: "సామాజిక సంక్షేమం" }
   },
   {
+    id: "income-cert",
+    page: "schemes",
+    category: "certificates",
+    title: { en: "Income Certificate (MeeSeva)", te: "ఆదాయ ధృవీకరణ పత్రం (మీ సేవ)" },
+    description: { en: "Official income proof required for scholarships, fee reimbursement and welfare schemes.", te: "స్కాలర్‌షిప్‌లు, ఫీజు రీయింబర్స్‌మెంట్, సంక్షేమ పథకాలకు అవసరమైన ఆదాయ ధృవీకరణ పత్రం." },
+    benefit: { en: "Accepted across AP schemes", te: "AP పథకాలన్నింటికీ చెల్లుబాటు" },
+    deadline: { en: "Apply anytime via MeeSeva", te: "మీ సేవ ద్వారా ఎప్పుడైనా దరఖాస్తు" },
+    eligibility: { en: "Residents of AP with valid ration/Aadhaar card and family income declaration.", te: "రేషన్/ఆధార్ కార్డు మరియు కుటుంబ ఆదాయ వివరాలతో AP నివాసితులు." },
+    tag: { en: "Certificate", te: "ధృవీకరణ పత్రం" }
+  },
+  {
+    id: "caste-cert",
+    page: "schemes",
+    category: "certificates",
+    title: { en: "Caste / Community Certificate", te: "కుల / కమ్యూనిటీ ధృవీకరణ పత్రం" },
+    description: { en: "Integrated community and date-of-birth certificate issued through village/ward secretariats.", te: "గ్రామ/వార్డు సచివాలయాల ద్వారా జారీ చేసే ఇంటిగ్రేటెడ్ కుల, జనన తేదీ ధృవీకరణ పత్రం." },
+    benefit: { en: "Admissions & reservation proof", te: "ప్రవేశాలు & రిజర్వేషన్ ధృవీకరణ" },
+    deadline: { en: "Apply anytime via Secretariat", te: "సచివాలయం ద్వారా ఎప్పుడైనా దరఖాస్తు" },
+    eligibility: { en: "AP citizens providing school records, Aadhaar and family community proof.", te: "పాఠశాల రికార్డులు, ఆధార్, కుటుంబ ధృవీకరణతో AP పౌరులు." },
+    tag: { en: "Certificate", te: "ధృవీకరణ పత్రం" }
+  },
+  {
+    id: "residence-cert",
+    page: "schemes",
+    category: "certificates",
+    title: { en: "Residence / Nativity Certificate", te: "నివాస / స్థానికత ధృవీకరణ పత్రం" },
+    description: { en: "Proof of continuous residence in Andhra Pradesh for education and employment applications.", te: "విద్య, ఉద్యోగ దరఖాస్తుల కోసం ఆంధ్రప్రదేశ్ నివాస ధృవీకరణ పత్రం." },
+    benefit: { en: "Local-status verification", te: "స్థానికత నిర్ధారణ" },
+    deadline: { en: "Apply anytime via MeeSeva", te: "మీ సేవ ద్వారా ఎప్పుడైనా దరఖాస్తు" },
+    eligibility: { en: "Citizens residing continuously in the state with address proof documents.", te: "చిరునామా పత్రాలతో రాష్ట్రంలో నివసిస్తున్న పౌరులు." },
+    tag: { en: "Certificate", te: "ధృవీకరణ పత్రం" }
+  },
+  {
     id: "postmatric",
     page: "scholarships",
     category: "education",
@@ -475,12 +516,12 @@ const listings = [
     id: "jvd",
     page: "scholarships",
     category: "education",
-    title: { en: "Jagananna Vidya Deevena", te: "జగనన్న విద్యా దీవెన" },
-    description: { en: "Fee reimbursement support for eligible students in professional courses.", te: "వృత్తి విద్యా కోర్సుల్లో అర్హులైన విద్యార్థులకు ఫీజు రీయింబర్స్‌మెంట్." },
-    benefit: { en: "Eligible tuition fees", te: "అర్హమైన ట్యూషన్ ఫీజులు" },
+    title: { en: "Jagananna Vasathi Deevena", te: "జగనన్న వసతి దీవెన" },
+    description: { en: "Hostel, boarding and mess support for eligible students in higher education.", te: "ఉన్నత విద్యలో అర్హులైన విద్యార్థులకు హాస్టల్, భోజన, వసతి సహాయం." },
+    benefit: { en: "Up to ₹20,000 / year", te: "ఏడాదికి ₹20,000 వరకు" },
     deadline: { en: "Check latest schedule", te: "తాజా షెడ్యూల్ చూడండి" },
-    eligibility: { en: "Students in recognized professional colleges meeting state income norms.", te: "రాష్ట్ర ఆదాయ నిబంధనలు నెరవేర్చే వృత్తి విద్యా కళాశాలల విద్యార్థులు." },
-    tag: { en: "Professional courses", te: "వృత్తి విద్యా కోర్సులు" }
+    eligibility: { en: "Students in recognized ITI, Polytechnic, Degree & PG colleges meeting state income norms.", te: "రాష్ట్ర ఆదాయ నిబంధనలు నెరవేర్చే ITI, పాలిటెక్నిక్, డిగ్రీ, PG విద్యార్థులు." },
+    tag: { en: "Hostel support", te: "వసతి సహాయం" }
   },
   {
     id: "appsc",
@@ -558,12 +599,12 @@ const updates = [
 ];
 
 const deadlines = [
-  { icon: "✳", title: { en: "AP EAPCET counselling", te: "ఏపీ EAPCET కౌన్సెలింగ్" }, when: { en: "Illustrative sample · 20 Jan 2027", te: "నమూనా తేదీ · 20 జనవరి 2027" }, days: { en: "Demo date", te: "డెమో తేదీ" } },
-  { icon: "◈", title: { en: "Post-matric scholarship", te: "పోస్ట్-మెట్రిక్ స్కాలర్‌షిప్" }, when: { en: "Illustrative sample · 31 Jan 2027", te: "నమూనా తేదీ · 31 జనవరి 2027" }, days: { en: "Demo date", te: "డెమో తేదీ" } },
-  { icon: "▤", title: { en: "APPSC notifications", te: "APPSC ప్రకటనలు" }, when: { en: "Illustrative sample · 14 Feb 2027", te: "నమూనా తేదీ · 14 ఫిబ్రవరి 2027" }, days: { en: "Demo date", te: "డెమో తేదీ" } }
+  { id: "eapcet", icon: "✳", title: { en: "AP EAPCET counselling", te: "ఏపీ EAPCET కౌన్సెలింగ్" }, when: { en: "Illustrative sample · 20 Jan 2027", te: "నమూనా తేదీ · 20 జనవరి 2027" }, days: { en: "Demo date", te: "డెమో తేదీ" } },
+  { id: "postmatric", icon: "◈", title: { en: "Post-matric scholarship", te: "పోస్ట్-మెట్రిక్ స్కాలర్‌షిప్" }, when: { en: "Illustrative sample · 31 Jan 2027", te: "నమూనా తేదీ · 31 జనవరి 2027" }, days: { en: "Demo date", te: "డెమో తేదీ" } },
+  { id: "appsc", icon: "▤", title: { en: "APPSC notifications", te: "APPSC ప్రకటనలు" }, when: { en: "Illustrative sample · 14 Feb 2027", te: "నమూనా తేదీ · 14 ఫిబ్రవరి 2027" }, days: { en: "Demo date", te: "డెమో తేదీ" } }
 ];
 
-const categoriesForFilter = ["all", "education", "farmers", "women", "welfare", "employment"];
+const categoriesForFilter = ["all", "education", "farmers", "women", "welfare", "certificates", "employment"];
 const allowedDistricts = new Set(["Visakhapatnam", "Vijayawada", "Guntur", "Tirupati", "Kurnool", "East Godavari"]);
 const interestOptions = [
   ["Education", "education"],
@@ -574,7 +615,7 @@ const interestOptions = [
 ];
 const allowedInterests = new Set(interestOptions.map(([value]) => value));
 const knownListingIds = new Set(listings.map(item => item.id));
-const privateRoutes = new Set(["dashboard", "reminders", "profile"]);
+const privateRoutes = new Set(["dashboard"]);
 
 const $ = selector => document.querySelector(selector);
 const escapeHtml = value =>
@@ -659,16 +700,16 @@ function currentRoute() {
   return (hash.split("?")[0] || "home").toLowerCase();
 }
 
+function activeStorageKey() {
+  return currentUser?.uid || "guest";
+}
+
 function loadUserLocalState(user) {
-  if (user?.uid) {
-    savedIds = safeReadSavedIds(user.uid);
-    userProfile = safeReadProfile(user.uid);
-    if (!userProfile.name && user.displayName) {
-      userProfile.name = user.displayName.trim().slice(0, 100);
-    }
-  } else {
-    savedIds = [];
-    userProfile = { name: "", interest: "Education" };
+  const key = user?.uid || "guest";
+  savedIds = safeReadSavedIds(key);
+  userProfile = safeReadProfile(key);
+  if (user?.uid && !userProfile.name && user.displayName) {
+    userProfile.name = user.displayName.trim().slice(0, 100);
   }
 }
 
@@ -800,7 +841,7 @@ function closeListingModal() {
 function home() {
   const categoryCards = categories
     .map(item => {
-      const target = item.key === "certificates" ? "schemes" : item.key;
+      const target = item.key === "certificates" ? "schemes?filter=certificates" : item.key;
       const label = item.label ? text(item.label) : t(item.key);
       return `<a href="#/${escapeHtml(target)}" class="category-card">
         <span class="category-icon icon-${escapeHtml(item.tone)}" aria-hidden="true">${escapeHtml(item.icon)}</span>
@@ -810,7 +851,16 @@ function home() {
     })
     .join("");
 
-  const picks = listings
+  const interestCategory = interestOptions.find(([value]) => value === userProfile.interest)?.[1] || "all";
+  const orderedListings =
+    interestCategory === "all"
+      ? listings
+      : [
+          ...listings.filter(item => item.category === interestCategory),
+          ...listings.filter(item => item.category !== interestCategory)
+        ];
+
+  const picks = orderedListings
     .slice(0, 4)
     .map(item => {
       const saved = savedIds.includes(item.id);
@@ -884,7 +934,7 @@ function home() {
         <a class="text-link" href="#/reminders">${escapeHtml(t("viewAll"))} →</a>
       </div>
       <div class="deadline-list">
-        ${deadlines.map(item => `<article class="deadline-card"><span class="deadline-icon" aria-hidden="true">${escapeHtml(item.icon)}</span><span class="deadline-copy"><strong>${escapeHtml(text(item.title))}</strong><small>${escapeHtml(text(item.when))}</small></span><span class="deadline-days">${escapeHtml(text(item.days))}</span></article>`).join("")}
+        ${deadlines.map(item => `<article class="deadline-card"><span class="deadline-icon" aria-hidden="true">${escapeHtml(item.icon)}</span><span class="deadline-copy"><strong><button class="card-title-button" type="button" data-view="${escapeHtml(item.id)}">${escapeHtml(text(item.title))}</button></strong><small>${escapeHtml(text(item.when))}</small></span><span class="deadline-days">${escapeHtml(text(item.days))}</span></article>`).join("")}
       </div>
     </section>
 
@@ -901,7 +951,7 @@ function listingsPage(route) {
   }[route];
   const available = listings.filter(item => item.page === route);
   const chips =
-    route === "schemes" || route === "scholarships"
+    route === "schemes"
       ? `<div class="filter-row" role="group" aria-label="Filter category">${categoriesForFilter
           .map(key => `<button class="filter-chip ${currentFilter === key ? "active" : ""}" type="button" data-filter="${escapeHtml(key)}" aria-pressed="${currentFilter === key ? "true" : "false"}">${escapeHtml(t(key))}</button>`)
           .join("")}</div>`
@@ -957,7 +1007,7 @@ function remindersPage() {
             .join("")
         : `<div class="empty-state"><strong>${escapeHtml(t("reminderEmpty"))}</strong>${escapeHtml(t("reminderEmptyHint"))}<p><a class="text-link" href="#/schemes">${escapeHtml(t("browseAll"))} →</a></p></div>`}
     </div>
-    <p class="demo-note">${escapeHtml(t("demoNotice"))}</p>
+    <p class="demo-note">${!currentUser ? `<strong>${escapeHtml(t("guestNote"))}</strong> ` : ""}${escapeHtml(t("demoNotice"))}</p>
   </div>`;
 }
 
@@ -1029,6 +1079,7 @@ function profilePage() {
           </div>
         </div>
         <button class="primary-button" type="submit">${escapeHtml(t("saveProfile"))}</button>
+        ${!currentUser ? `<p class="demo-note">${escapeHtml(t("guestNote"))}</p>` : ""}
       </form>
     </div>
     <p class="demo-note">${escapeHtml(t("demoNotice"))}</p>
@@ -1070,7 +1121,7 @@ function passwordFieldMarkup(id, name, label, autocomplete, describedBy = "") {
     <label for="${escapeHtml(id)}">${escapeHtml(label)}</label>
     <div class="password-input-wrap">
       <input id="${escapeHtml(id)}" name="${escapeHtml(name)}" type="password" autocomplete="${escapeHtml(autocomplete)}" required maxlength="128"${describedBy ? ` aria-describedby="${escapeHtml(describedBy)}"` : ""}>
-      <button class="password-toggle" type="button" data-toggle-password="${escapeHtml(id)}" aria-label="${escapeHtml(at("showPassword"))}" aria-pressed="false">Show</button>
+      <button class="password-toggle" type="button" data-toggle-password="${escapeHtml(id)}" aria-label="${escapeHtml(at("showPassword"))}" aria-pressed="false">${escapeHtml(at("showShort"))}</button>
     </div>
   </div>`;
 }
@@ -1389,7 +1440,7 @@ function render() {
   else if (route === "reset") app.innerHTML = authPage("reset");
   else if (route === "dashboard") app.innerHTML = dashboardPage();
   else if (["schemes", "scholarships", "jobs", "admissions"].includes(route)) {
-    if (!["schemes", "scholarships"].includes(route)) currentFilter = "all";
+    if (route !== "schemes") currentFilter = "all";
     app.innerHTML = listingsPage(route);
   } else if (route === "news") app.innerHTML = newsPage();
   else if (route === "reminders") app.innerHTML = remindersPage();
@@ -1411,14 +1462,9 @@ function showToast(message) {
 
 function toggleSave(id, refreshModalId = "") {
   if (!knownListingIds.has(id)) return;
-  if (!currentUser) {
-    showToast(at("loginRequired"));
-    location.hash = "#/login";
-    return;
-  }
   const alreadySaved = savedIds.includes(id);
   savedIds = alreadySaved ? savedIds.filter(saved => saved !== id) : [...savedIds, id];
-  const stored = safeSetStorage(`sarathi-reminders:${currentUser.uid}`, JSON.stringify(savedIds));
+  const stored = safeSetStorage(`sarathi-reminders:${activeStorageKey()}`, JSON.stringify(savedIds));
   if (!stored) showToast(t("storageWarning"));
   const route = currentRoute();
   if (["home", "reminders", "news", "search", "dashboard", "schemes", "scholarships", "jobs", "admissions"].includes(route)) {
@@ -1483,7 +1529,7 @@ document.addEventListener("click", event => {
       input.type = reveal ? "text" : "password";
       togglePwd.setAttribute("aria-pressed", reveal ? "true" : "false");
       togglePwd.setAttribute("aria-label", at(reveal ? "hidePassword" : "showPassword"));
-      togglePwd.textContent = reveal ? "Hide" : "Show";
+      togglePwd.textContent = at(reveal ? "hideShort" : "showShort");
     }
     return;
   }
@@ -1599,8 +1645,8 @@ document.addEventListener("submit", async event => {
     userProfile = { name: nameValue, interest: interestValue };
     $("#districtSelect").value = districtValue;
     safeSetStorage("sarathi-district", districtValue);
+    safeSetStorage(`sarathi-profile:${activeStorageKey()}`, JSON.stringify(userProfile));
     if (currentUser?.uid) {
-      safeSetStorage(`sarathi-profile:${currentUser.uid}`, JSON.stringify(userProfile));
       if (auth && currentUser.displayName !== nameValue) {
         try {
           await updateProfile(currentUser, { displayName: nameValue });
@@ -1635,7 +1681,8 @@ $("#districtSelect").addEventListener("change", event => {
 });
 
 window.addEventListener("hashchange", () => {
-  currentFilter = "all";
+  const filterParam = new URLSearchParams(location.hash.split("?")[1] || "").get("filter");
+  currentFilter = filterParam && categoriesForFilter.includes(filterParam) ? filterParam : "all";
   closeListingModal();
   setMobileMenuOpen(false);
   render();
@@ -1645,6 +1692,13 @@ const storedDistrict = safeGetStorage("sarathi-district");
 if (storedDistrict && allowedDistricts.has(storedDistrict)) {
   $("#districtSelect").value = storedDistrict;
 }
+
+const initialFilterParam = new URLSearchParams(location.hash.split("?")[1] || "").get("filter");
+if (initialFilterParam && categoriesForFilter.includes(initialFilterParam)) {
+  currentFilter = initialFilterParam;
+}
+
+loadUserLocalState(null);
 
 if (firebaseConfigured && auth) {
   onAuthStateChanged(
